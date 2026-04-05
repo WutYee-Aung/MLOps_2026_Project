@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from typing import Dict
+import pandas as pd
 
 
 @dataclass
@@ -36,3 +37,17 @@ def generate_vehicles(
         )
 
     return vehicles
+
+def init_vehicle_status(init_date, vehicle_csv):
+    vehicles_df = pd.read_csv(vehicle_csv)
+    
+    records = []
+    for ve in vehicles_df.values:
+        records.append({
+            "assigned_date":init_date,
+            "vehicle_id": ve[0],
+            "capacity": ve[1],
+            "status": "idle",
+            "current_route_id": None
+        })
+    return pd.DataFrame(records)
